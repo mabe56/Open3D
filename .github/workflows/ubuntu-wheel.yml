@@ -90,30 +90,30 @@ jobs:
             ${{ env.PIP_PKG_NAME }}
             ${{ env.PIP_CPU_PKG_NAME }}
           if-no-files-found: error
-      - name: Update devel release
-        if: ${{ github.ref == 'refs/heads/main' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release upload main-devel ${GITHUB_WORKSPACE}/${{ env.PIP_PKG_NAME }} \
-          ${GITHUB_WORKSPACE}/${{ env.PIP_CPU_PKG_NAME }} --clobber
-          gh release view main-devel
-      - name: GCloud CLI auth
-        if: ${{ github.ref == 'refs/heads/main' }}
-        uses: 'google-github-actions/auth@v2'
-        with:
-          project_id: ${{ secrets.GCE_PROJECT }}
-          credentials_json: '${{ secrets.GCE_SA_KEY_GPU_CI }}'
-      - name: GCloud CLI setup
-        if: ${{ github.ref == 'refs/heads/main' }}
-        uses: google-github-actions/setup-gcloud@v2
-        with:
-          version: ${{ env.GCE_CLI_GHA_VERSION }}
-          project_id: ${{ secrets.GCE_PROJECT }}
-      - name: Upload ccache to GCS
-        if: ${{ github.ref == 'refs/heads/main' }}
-        run: |
-          gsutil cp ${GITHUB_WORKSPACE}/${{ env.CCACHE_TAR_NAME }}.tar.xz gs://open3d-ci-cache/
+      #- name: Update devel release
+      #  if: ${{ github.ref == 'refs/heads/main' }}
+      #  env:
+      #    GH_TOKEN: ${{ github.token }}
+      #  run: |
+      #    gh release upload main-devel ${GITHUB_WORKSPACE}/${{ env.PIP_PKG_NAME }} \
+      #    ${GITHUB_WORKSPACE}/${{ env.PIP_CPU_PKG_NAME }} --clobber
+      #    gh release view main-devel
+      #- name: GCloud CLI auth
+      #  if: ${{ github.ref == 'refs/heads/main' }}
+      #  uses: 'google-github-actions/auth@v2'
+      #  with:
+      #    project_id: ${{ secrets.GCE_PROJECT }}
+      #    credentials_json: '${{ secrets.GCE_SA_KEY_GPU_CI }}'
+      #- name: GCloud CLI setup
+      #  if: ${{ github.ref == 'refs/heads/main' }}
+      #  uses: google-github-actions/setup-gcloud@v2
+      #  with:
+      #    version: ${{ env.GCE_CLI_GHA_VERSION }}
+      #    project_id: ${{ secrets.GCE_PROJECT }}
+      #- name: Upload ccache to GCS
+      #  if: ${{ github.ref == 'refs/heads/main' }}
+      #  run: |
+      #    gsutil cp ${GITHUB_WORKSPACE}/${{ env.CCACHE_TAR_NAME }}.tar.xz gs://open3d-ci-cache/
 
   test-wheel-cpu:
     name: Test wheel CPU
